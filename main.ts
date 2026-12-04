@@ -41,8 +41,8 @@ function checkGate(text: string): void {
       `entry is ${text.length} chars, must be ${GATE.min}-${GATE.max}`,
     );
   }
-  if (/[^\x00-\x7F]/.test(text)) {
-    throw new Error("entry must be pure ASCII");
+  if (/[^\x20-\x7E]/.test(text)) {
+    throw new Error("entry must be printable ASCII");
   }
   if (text.trim().length === 0) {
     throw new Error("entry must not be blank");
